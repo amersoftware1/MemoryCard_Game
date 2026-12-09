@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'PresentationLayer/CustomElements/game_grid.dart';
 import 'LogicLayer/game_manager.dart';
+import 'PresentationLayer/tutorial_page.dart';
 
 void main() {
   runApp(const MainApp());
@@ -13,7 +14,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(body: GameGrid()),
+      home: Scaffold(body: TutorialPage()),
     );
   }
 }
