@@ -1,3 +1,4 @@
 *.cpp linguist-vendored
 *.h linguist-vendored
 *.cc linguist-vendored
+windows/** linguist-vendored
