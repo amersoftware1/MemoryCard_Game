@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'main_page.dart';
 import 'CustomElements/custom_btn.dart';
 import 'CustomElements/custom_text.dart';
-import 'CustomElements/game_grid.dart';
 
 class TutorialPage extends StatefulWidget {
   const TutorialPage({super.key});
@@ -35,7 +35,7 @@ class _TutorialPage extends State<TutorialPage> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => GameGrid()),
+                  MaterialPageRoute(builder: (context) => MainPage()),
                 );
               },
             ),
