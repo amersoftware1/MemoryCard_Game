@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'PresentationLayer/CustomElements/game_grid.dart';
-import 'LogicLayer/game_manager.dart';
 import 'PresentationLayer/tutorial_page.dart';
 
 void main() {
