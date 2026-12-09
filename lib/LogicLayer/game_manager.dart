@@ -1,23 +1,14 @@
 import 'card_manager.dart';
 
 class GameManager {
-  static void start() {
-    if (CardManager.cards.isEmpty) {
-      CardManager.makeCards();
-    }
-  }
+  static int numberOfFlipedCards = 0;
 
-  static void endGame() {
-    resetCards();
+  static bool canCardFlip() {
+    return numberOfFlipedCards == 2 ? false : true;
   }
 
   static void resetCards() {
-    if (CardManager.cards.isNotEmpty) {
-      CardManager.cards.clear();
-    }
-  }
-
-  static List<String> cards() {
-    return CardManager.cardsAsList();
+    numberOfFlipedCards = 0;
+    CardManager.resetCards();
   }
 }

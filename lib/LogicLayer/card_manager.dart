@@ -1,19 +1,34 @@
 import 'dart:math';
-import 'card.dart';
+import '../Model/card.dart';
+import 'package:flutter/material.dart';
 
 class CardManager {
-  static List<Card> cards = [];
-  static var cardIconList = ["Apple", "Pie", "Medal", "Cat"];
+  static final List<CardModel> _cards = [];
+  static var cardIconList = [
+    Icons.home,
+    Icons.abc,
+    Icons.ac_unit,
+    Icons.access_alarm_sharp,
+  ];
 
-  static void makeCards() {
-    for (var icon in cardIconList) {
-      cards.add(Card(name: icon));
-      cards.add(Card(name: icon));
+  static List<CardModel> getCards() {
+    if (_cards.isEmpty) {
+      makeCards();
     }
-    cards.shuffle(Random());
+    return _cards;
   }
 
-  static List<String> cardsAsList() {
-    return cards.map((element) => element.name).toList();
+  static void makeCards() {
+    _cards.clear();
+    for (var icon in cardIconList) {
+      _cards.add(CardModel(icon: icon));
+    }
+    _cards.shuffle(Random());
+  }
+
+  static void resetCards() {
+    for (var card in _cards) {
+      card.reset();
+    }
   }
 }

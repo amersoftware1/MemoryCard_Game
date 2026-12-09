@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import '../../LogicLayer/game_manager.dart';
+import '../../Model/card.dart';
+
+typedef gm = GameManager;
 
 class GameCard extends StatefulWidget {
-  const GameCard({super.key});
+  final CardModel card;
+  const GameCard({super.key, required this.card});
 
   @override
   State<GameCard> createState() => _GameCardState();
@@ -32,6 +37,7 @@ class _GameCardState extends State<GameCard>
 
     if (isFront) {
       controller.forward();
+      gm.numberOfFlipedCards += 1;
     } else {
       controller.reverse();
     }
@@ -48,7 +54,9 @@ class _GameCardState extends State<GameCard>
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: flipCard,
+      onTap: () {
+        if (gm.canCardFlip()) flipCard();
+      },
       child: AnimatedBuilder(
         animation: animation,
         builder: (context, child) {
@@ -92,7 +100,7 @@ class _GameCardState extends State<GameCard>
         color: Colors.orange,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Center(child: Text("Item", style: TextStyle(fontSize: 24))),
+      child: Center(child: Icon(widget.card.icon)),
     );
   }
 }

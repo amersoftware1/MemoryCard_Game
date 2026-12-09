@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../LogicLayer/card_manager.dart';
 import 'game_card.dart';
 
 class GameGrid extends StatelessWidget {
@@ -6,14 +7,31 @@ class GameGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-      ),
-      itemCount: 8,
-      itemBuilder: (context, index) {
-        return GameCard();
-      },
+    return Column(
+      mainAxisAlignment: .center,
+      children: [
+        Row(
+          spacing: 10.0,
+          mainAxisAlignment: .center,
+          children: [
+            ...List.generate(
+              4,
+              (index) => GameCard(card: CardManager.getCards()[index]),
+            ),
+          ],
+        ),
+        SizedBox(height: 10.0),
+        Row(
+          spacing: 10.0,
+          mainAxisAlignment: .center,
+          children: [
+            ...List.generate(
+              4,
+              (index) => GameCard(card: CardManager.getCards()[index]),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
