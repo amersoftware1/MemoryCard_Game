@@ -2,9 +2,16 @@ import 'card_manager.dart';
 
 class GameManager {
   static int numberOfFlipedCards = 0;
+  static void makeCards() {}
 
   static bool canCardFlip() {
-    return numberOfFlipedCards == 2 ? false : true;
+    return true;
+    if (numberOfFlipedCards == 2) {
+      resetCards();
+      return false;
+    }
+
+    return true;
   }
 
   static void resetCards() {

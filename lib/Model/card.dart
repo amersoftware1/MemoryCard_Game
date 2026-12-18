@@ -10,6 +10,10 @@ class CardModel {
     return _isFlipped;
   }
 
+  void flip() {
+    _isFlipped = !_isFlipped;
+  }
+
   void reset() {
     _isFlipped = false;
   }

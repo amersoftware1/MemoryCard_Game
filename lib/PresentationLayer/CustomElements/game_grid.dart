@@ -1,3 +1,4 @@
+import 'package:card_game/PresentationLayer/CustomElements/custom_game_card.dart';
 import 'package:flutter/material.dart';
 import '../../LogicLayer/card_manager.dart';
 import 'game_card.dart';
@@ -7,31 +8,20 @@ class GameGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: .center,
-      children: [
-        Row(
-          spacing: 10.0,
-          mainAxisAlignment: .center,
-          children: [
-            ...List.generate(
-              4,
-              (index) => GameCard(card: CardManager.getCards()[index]),
-            ),
-          ],
-        ),
-        SizedBox(height: 10.0),
-        Row(
-          spacing: 10.0,
-          mainAxisAlignment: .center,
-          children: [
-            ...List.generate(
-              4,
-              (index) => GameCard(card: CardManager.getCards()[index]),
-            ),
-          ],
-        ),
-      ],
+    return Center(
+      child: Column(
+        mainAxisAlignment: .center,
+        children: [
+          Wrap(
+            children: [
+              ...List.generate(
+                CardManager.getCards().length,
+                (index) => CustomGameCard(card: CardManager.getCards()[index]),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

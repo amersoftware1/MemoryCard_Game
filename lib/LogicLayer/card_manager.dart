@@ -9,6 +9,11 @@ class CardManager {
     Icons.abc,
     Icons.ac_unit,
     Icons.access_alarm_sharp,
+
+    Icons.zoom_in_outlined,
+    Icons.macro_off,
+    Icons.account_balance,
+    Icons.account_circle_sharp,
   ];
 
   static List<CardModel> getCards() {
@@ -21,6 +26,7 @@ class CardManager {
   static void makeCards() {
     _cards.clear();
     for (var icon in cardIconList) {
+      _cards.add(CardModel(icon: icon));
       _cards.add(CardModel(icon: icon));
     }
     _cards.shuffle(Random());

@@ -1,3 +1,6 @@
+import 'package:card_game/Model/card.dart';
+import 'package:card_game/PresentationLayer/CustomElements/custom_game_card.dart';
+import 'package:card_game/PresentationLayer/game_page.dart';
 import 'package:flutter/material.dart';
 import 'PresentationLayer/tutorial_page.dart';
 
@@ -12,7 +15,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(body: TutorialPage()),
+      home: Scaffold(body: GamePage()),
     );
   }
 }
