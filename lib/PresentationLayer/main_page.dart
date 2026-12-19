@@ -58,7 +58,11 @@ class _MainPage extends State<MainPage> {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => GamePage()),
+                    MaterialPageRoute(
+                      builder: (context) => GamePage(
+                        difficultyLevel: DifficultyLevels.values[activeIndex],
+                      ),
+                    ),
                   );
                 },
                 style: ElevatedButton.styleFrom(

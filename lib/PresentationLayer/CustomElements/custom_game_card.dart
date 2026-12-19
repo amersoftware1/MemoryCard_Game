@@ -30,7 +30,7 @@ class _CustomGameCard extends State<CustomGameCard> {
             color: Colors.blueAccent,
             child: SizedBox(
               width: 100,
-              height: 200,
+              height: 100,
               child: Icon(widget.card.icon, size: 50),
             ),
           ),
@@ -41,7 +41,7 @@ class _CustomGameCard extends State<CustomGameCard> {
               color: Colors.orange,
               child: SizedBox(
                 width: 100,
-                height: 200,
+                height: 100,
                 child: Icon(Icons.question_mark, size: 70),
               ),
             ),
