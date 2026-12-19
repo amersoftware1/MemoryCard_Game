@@ -1,3 +1,5 @@
+import 'package:card_game/LogicLayer/card_manager.dart';
+import 'package:card_game/LogicLayer/game_manager.dart';
 import 'package:card_game/PresentationLayer/game_page.dart';
 import 'package:flutter/material.dart';
 
@@ -56,6 +58,9 @@ class _MainPage extends State<MainPage> {
               width: 300,
               child: ElevatedButton(
                 onPressed: () {
+                  GameManager.resetCards();
+                  GameManager.resetMoves();
+                  CardManager.makeCards();
                   Navigator.push(
                     context,
                     MaterialPageRoute(

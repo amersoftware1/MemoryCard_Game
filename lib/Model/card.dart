@@ -1,22 +1,29 @@
+import 'package:card_game/LogicLayer/card_manager.dart';
 import 'package:card_game/LogicLayer/game_manager.dart';
 import 'package:flutter/material.dart';
 
 class CardModel {
   final IconData icon;
-  bool _isFlipped = false;
+  final ValueNotifier<bool> _isFlipped = ValueNotifier<bool>(false);
 
   CardModel({required this.icon});
 
-  bool isFlipped() {
+  ValueNotifier<bool> isFlipped() {
     return _isFlipped;
   }
 
   void flip() {
-    GameManager.notifyCardFliped();
-    _isFlipped = !_isFlipped;
+    if (!_isFlipped.value) {
+      _isFlipped.value = !_isFlipped.value;
+      GameManager.notifyCardFliped();
+    }
   }
 
   void reset() {
-    _isFlipped = false;
+    _isFlipped.value = false;
+  }
+
+  void destroy() {
+    CardManager.destroyCard(this);
   }
 }

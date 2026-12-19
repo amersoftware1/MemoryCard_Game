@@ -1,3 +1,4 @@
+// this code is AI generated
 class CustomTimer {
   final Stopwatch _stopwatch = Stopwatch();
 

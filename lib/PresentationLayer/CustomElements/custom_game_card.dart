@@ -20,7 +20,6 @@ class _CustomGameCard extends State<CustomGameCard> {
         setState(() {
           if (GameManager.canCardFlip()) {
             widget.card.flip();
-            GameManager.numberOfFlipedCards++;
           }
         });
       },
@@ -35,16 +34,21 @@ class _CustomGameCard extends State<CustomGameCard> {
             ),
           ),
 
-          Visibility(
-            visible: !widget.card.isFlipped(),
-            child: Card(
-              color: Colors.orange,
-              child: SizedBox(
-                width: 100,
-                height: 100,
-                child: Icon(Icons.question_mark, size: 70),
-              ),
-            ),
+          ValueListenableBuilder(
+            valueListenable: widget.card.isFlipped(),
+            builder: (context, value, child) {
+              return Visibility(
+                visible: !value,
+                child: Card(
+                  color: Colors.orange,
+                  child: SizedBox(
+                    width: 100,
+                    height: 100,
+                    child: Icon(Icons.question_mark, size: 70),
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),
