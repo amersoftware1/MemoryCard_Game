@@ -5,13 +5,17 @@ class GameManager {
   static void makeCards() {}
 
   static bool canCardFlip() {
-    return true;
     if (numberOfFlipedCards == 2) {
-      resetCards();
       return false;
     }
 
     return true;
+  }
+
+  static void notifyCardFliped() {
+    if (numberOfFlipedCards == 2) {
+      resetCards();
+    }
   }
 
   static void resetCards() {

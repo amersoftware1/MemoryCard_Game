@@ -1,3 +1,4 @@
+import 'package:card_game/LogicLayer/game_manager.dart';
 import 'package:flutter/material.dart';
 
 class CardModel {
@@ -11,6 +12,7 @@ class CardModel {
   }
 
   void flip() {
+    GameManager.notifyCardFliped();
     _isFlipped = !_isFlipped;
   }
 

@@ -1,3 +1,4 @@
+import 'package:card_game/LogicLayer/game_manager.dart';
 import 'package:card_game/Model/card.dart';
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,10 @@ class _CustomGameCard extends State<CustomGameCard> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          widget.card.flip();
+          if (GameManager.canCardFlip()) {
+            widget.card.flip();
+            GameManager.numberOfFlipedCards++;
+          }
         });
       },
       child: Stack(
