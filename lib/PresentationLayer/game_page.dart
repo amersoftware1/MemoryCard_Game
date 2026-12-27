@@ -33,83 +33,68 @@ class _GamePage extends State<GamePage> {
           ),
         ),
       ),
-      body: Column(
-        mainAxisAlignment: .center,
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 40, right: 40),
-            child: Column(
-              children: [
-                Row(
-                  crossAxisAlignment: .start,
-                  mainAxisAlignment: .start,
-                  children: [
-                    Text(
-                      widget.difficultyLevel.name,
-                      style: TextStyle(fontSize: 36),
+      body: Padding(
+        padding: const EdgeInsets.all(25),
+        child: Column(
+          children: [
+            FittedBox(
+              child: Row(
+                children: [
+                  Card(
+                    child: SizedBox(
+                      height: 100,
+                      width: 200,
+                      child: ListTile(
+                        title: Text("Timer"),
+                        subtitle: TimerWidget(),
+                        leading: Icon(Icons.timer),
+                      ),
                     ),
-                  ],
-                ),
-                FittedBox(
-                  child: Row(
-                    children: [
-                      Card(
-                        child: SizedBox(
-                          height: 100,
-                          width: 200,
-                          child: ListTile(
-                            title: Text("Timer"),
-                            subtitle: TimerWidget(),
-                            leading: Icon(Icons.timer),
-                          ),
-                        ),
-                      ),
-                      Card(
-                        child: SizedBox(
-                          height: 100,
-                          width: 200,
-                          child: ListTile(
-                            title: Text("Moves"),
-                            subtitle: ValueListenableBuilder(
-                              valueListenable: GameManager.numberOfMoves,
-                              builder: (_, value, _) {
-                                return Text(
-                                  "$value",
-                                  style: TextStyle(fontSize: 30),
-                                );
-                              },
-                            ),
-                            leading: Icon(Icons.compare_arrows_rounded),
-                          ),
-                        ),
-                      ),
-                      Card(
-                        child: SizedBox(
-                          height: 100,
-                          width: 200,
-                          child: ListTile(
-                            title: Text("Flipped Cards"),
-                            subtitle: ValueListenableBuilder(
-                              valueListenable: GameManager.numberOfFlippedCards,
-                              builder: (_, value, _) {
-                                return Text(
-                                  "$value",
-                                  style: TextStyle(fontSize: 30),
-                                );
-                              },
-                            ),
-                            leading: Icon(Icons.copy_all_rounded),
-                          ),
-                        ),
-                      ),
-                    ],
                   ),
-                ),
-              ],
+                  Card(
+                    child: SizedBox(
+                      height: 100,
+                      width: 200,
+                      child: ListTile(
+                        title: Text("Moves"),
+                        subtitle: ValueListenableBuilder(
+                          valueListenable: GameManager.numberOfMoves,
+                          builder: (_, value, _) {
+                            return Text(
+                              "$value",
+                              style: TextStyle(fontSize: 30),
+                            );
+                          },
+                        ),
+                        leading: Icon(Icons.compare_arrows_rounded),
+                      ),
+                    ),
+                  ),
+                  Card(
+                    child: SizedBox(
+                      height: 100,
+                      width: 200,
+                      child: ListTile(
+                        title: Text("Flipped Cards"),
+                        subtitle: ValueListenableBuilder(
+                          valueListenable: GameManager.numberOfFlippedCards,
+                          builder: (_, value, _) {
+                            return Text(
+                              "$value",
+                              style: TextStyle(fontSize: 30),
+                            );
+                          },
+                        ),
+                        leading: Icon(Icons.copy_all_rounded),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          GameGrid(),
-        ],
+            Expanded(flex: 100, child: GameGrid()),
+          ],
+        ),
       ),
     );
   }
