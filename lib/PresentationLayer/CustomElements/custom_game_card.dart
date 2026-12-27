@@ -1,3 +1,4 @@
+import 'package:card_game/LogicLayer/game_manager.dart';
 import 'package:card_game/Model/card.dart';
 import 'package:flutter/material.dart';
 
@@ -17,7 +18,9 @@ class _CustomGameCard extends State<CustomGameCard> {
     return GestureDetector(
       onTap: () {
         setState(() {
-          widget.card.flip();
+          if (GameManager.canCardFlip()) {
+            widget.card.flip();
+          }
         });
       },
       child: Stack(
@@ -25,22 +28,27 @@ class _CustomGameCard extends State<CustomGameCard> {
           Card(
             color: Colors.blueAccent,
             child: SizedBox(
-              width: 100,
+              width: 200,
               height: 200,
               child: Icon(widget.card.icon, size: 50),
             ),
           ),
 
-          Visibility(
-            visible: !widget.card.isFlipped(),
-            child: Card(
-              color: Colors.orange,
-              child: SizedBox(
-                width: 100,
-                height: 200,
-                child: Icon(Icons.question_mark, size: 70),
-              ),
-            ),
+          ValueListenableBuilder(
+            valueListenable: widget.card.isFlipped(),
+            builder: (context, value, child) {
+              return Visibility(
+                visible: !value,
+                child: Card(
+                  color: Colors.orange,
+                  child: SizedBox(
+                    width: 200,
+                    height: 200,
+                    child: Icon(Icons.question_mark, size: 70),
+                  ),
+                ),
+              );
+            },
           ),
         ],
       ),

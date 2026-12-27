@@ -37,7 +37,6 @@ class _GameCardState extends State<GameCard>
 
     if (isFront) {
       controller.forward();
-      gm.numberOfFlipedCards += 1;
     } else {
       controller.reverse();
     }
