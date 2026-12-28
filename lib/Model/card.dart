@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 class CardModel {
   final IconData icon;
   final ValueNotifier<bool> _isFlipped = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isDestoryed = ValueNotifier<bool>(false);
 
   CardModel({required this.icon});
 
@@ -24,6 +25,6 @@ class CardModel {
   }
 
   void destroy() {
-    CardManager.destroyCard(this);
+    isDestoryed.value = true;
   }
 }

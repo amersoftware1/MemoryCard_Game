@@ -21,15 +21,15 @@ class _GamePage extends State<GamePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 255, 255, 255),
+        toolbarHeight: 80,
+        backgroundColor: const Color.fromARGB(255, 61, 22, 192),
         title: Center(
           child: Text(
             widget.difficultyLevel.name,
             style: TextStyle(
               fontSize: 50,
-              color: const Color.fromARGB(255, 0, 0, 0),
+              color: const Color.fromARGB(255, 255, 255, 255),
             ),
-            textAlign: .start,
           ),
         ),
       ),
@@ -92,7 +92,8 @@ class _GamePage extends State<GamePage> {
                 ],
               ),
             ),
-            Expanded(flex: 100, child: GameGrid()),
+
+            Expanded(child: GameGrid()),
           ],
         ),
       ),

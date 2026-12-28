@@ -1,4 +1,7 @@
 import 'dart:math';
+import 'package:card_game/PresentationLayer/game_page.dart'
+    show DifficultyLevels;
+
 import '../Model/card.dart';
 import 'package:flutter/material.dart';
 
@@ -8,17 +11,35 @@ class CardManager {
     [],
   );
 
-  static var cardIconList = [
+  static List<IconData> cardIconList = [
     Icons.home,
     Icons.abc,
     Icons.ac_unit,
     Icons.access_alarm_sharp,
-
     Icons.zoom_in_outlined,
     Icons.macro_off,
     Icons.account_balance,
     Icons.account_circle_sharp,
+
+    Icons.flight,
+    Icons.pets,
+    Icons.music_note,
+    Icons.sports_basketball,
+    Icons.lightbulb,
+    Icons.camera_alt,
+    Icons.directions_boat,
+    Icons.rocket_launch,
+    Icons.forest,
+    Icons.restaurant,
+    Icons.fingerprint,
+    Icons.headphones,
+    Icons.emoji_events,
+    Icons.bolt,
+    Icons.local_gas_station,
+    Icons.palette,
+    Icons.science,
   ];
+
   static ValueNotifier<List<CardModel>> getCardsListenabled() {
     return cards;
   }
@@ -27,11 +48,24 @@ class CardManager {
     return cards.value;
   }
 
-  static void makeCards() {
+  static void makeCards(DifficultyLevels level) {
     cards.value.clear();
-    for (var icon in cardIconList) {
-      cards.value.add(CardModel(icon: icon));
-      cards.value.add(CardModel(icon: icon));
+    cardIconList.shuffle();
+    late int numberOfCards;
+    switch (level) {
+      case DifficultyLevels.easy:
+        numberOfCards = 6;
+        break;
+      case DifficultyLevels.meduim:
+        numberOfCards = 8;
+        break;
+      case DifficultyLevels.hard:
+        numberOfCards = 10;
+        break;
+    }
+    for (int i = 0; i < numberOfCards; i++) {
+      cards.value.add(CardModel(icon: cardIconList[i]));
+      cards.value.add(CardModel(icon: cardIconList[i]));
     }
     cards.value.shuffle(Random());
   }
