@@ -75,11 +75,11 @@ class CustomCard extends StatelessWidget {
   String getNumberOfCards() {
     switch (text.toLowerCase()) {
       case "hard":
-        return "3x4";
+        return "5x4";
       case 'medium':
         return "4x4";
       case 'easy':
-        return "5x4";
+        return "3x4";
       default:
         throw Exception(
           "Wrong difficulty assigned to an instance of CustomCard",

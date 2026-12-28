@@ -18,9 +18,16 @@ class _MainPage extends State<MainPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          "Pick Game Difficulty",
-          style: TextStyle(fontSize: 36, fontWeight: .w400),
+        backgroundColor: const Color.fromARGB(255, 61, 22, 192),
+        title: Center(
+          child: Text(
+            "Pick Game Difficulty",
+            style: TextStyle(
+              fontSize: 36,
+              fontWeight: .w400,
+              color: Colors.white,
+            ),
+          ),
         ),
       ),
       body: Center(
@@ -38,7 +45,9 @@ class _MainPage extends State<MainPage> {
                   onPressed: () {
                     GameManager.resetCards();
                     GameManager.resetMoves();
-                    CardManager.makeCards();
+                    CardManager.makeCards(
+                      DifficultyLevels.values[difficultyPicker.activeIndex],
+                    );
                     Navigator.push(
                       context,
                       MaterialPageRoute(

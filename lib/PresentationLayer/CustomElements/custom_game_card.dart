@@ -15,43 +15,51 @@ class CustomGameCard extends StatefulWidget {
 class _CustomGameCard extends State<CustomGameCard> {
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          if (GameManager.canCardFlip()) {
-            widget.card.flip();
-          }
-        });
-      },
-      child: Stack(
-        children: [
-          Card(
-            color: Colors.blueAccent,
-            child: SizedBox(
-              width: 200,
-              height: 200,
-              child: Icon(widget.card.icon, size: 50),
-            ),
-          ),
-
-          ValueListenableBuilder(
-            valueListenable: widget.card.isFlipped(),
-            builder: (context, value, child) {
-              return Visibility(
-                visible: !value,
-                child: Card(
-                  color: Colors.orange,
+    return ValueListenableBuilder(
+      valueListenable: widget.card.isDestoryed,
+      builder: (context, value, child) {
+        return Visibility(
+          visible: !value,
+          child: GestureDetector(
+            onTap: () {
+              setState(() {
+                if (GameManager.canCardFlip()) {
+                  widget.card.flip();
+                }
+              });
+            },
+            child: Stack(
+              children: [
+                Card(
+                  color: Colors.blueAccent,
                   child: SizedBox(
                     width: 200,
                     height: 200,
-                    child: Icon(Icons.question_mark, size: 70),
+                    child: Icon(widget.card.icon, size: 50),
                   ),
                 ),
-              );
-            },
+
+                ValueListenableBuilder(
+                  valueListenable: widget.card.isFlipped(),
+                  builder: (context, value, child) {
+                    return Visibility(
+                      visible: !value,
+                      child: Card(
+                        color: Colors.orange,
+                        child: SizedBox(
+                          width: 200,
+                          height: 200,
+                          child: Icon(Icons.question_mark, size: 70),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

@@ -1,7 +1,3 @@
-import 'dart:io';
-
-import 'package:card_game/Model/card.dart';
-
 import 'card_manager.dart';
 import 'package:flutter/material.dart';
 
